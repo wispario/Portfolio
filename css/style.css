@@ -1,0 +1,1319 @@
+/* Подключение пользовательского шрифта */
+@font-face {
+  font-family: "MyFont";
+  src: url("../font/myfont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FooterFont";
+  src: url("../font/font2.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Базовые переменные и сброс */
+:root {
+  --bg-outer: #e8eadc;       /* Светлый фон вокруг окна за вкладками */
+  --win-bg: #b7b7b7;         /* Сплошной серый цвет окна */
+  --win-border: #8c8c8c;     /* Цвет рамок окна, неактивной вкладки и подвала */
+  --bg-card: #11284d;
+  --bg-card-hover: #19386b;
+  --text-main: #111111;
+  --text-muted: #a6bddb;
+  --accent: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Скрываем системный скроллбар в Firefox */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; /* Скрываем системный скроллбар в Chrome/Edge/Opera */
+}
+
+body,
+button,
+input,
+textarea {
+  font-family: "MyFont", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-outer);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding-right: 18px; /* Место под кастомный пиксельный скроллбар справа */
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: min(1360px, 92%);
+  margin: 0 auto;
+}
+
+/* ==================== НАВИГАЦИЯ ==================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 18px;
+  width: auto;
+  z-index: 1000;
+  padding: 0 20px;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.header.scrolled {
+  background-color: rgba(0, 53, 153, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  width: 100%;
+  padding: 14px 12px 12px;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+
+.nav-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.35rem;
+  font-weight: 400;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+.music-btn {
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: transparent;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.35));
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.music-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.08);
+}
+
+.music-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.music-btn .icon-play {
+  margin-left: 2px;
+}
+
+.music-btn .icon-pause {
+  display: none;
+}
+
+.music-btn.playing .icon-play {
+  display: none;
+}
+
+.music-btn.playing .icon-pause {
+  display: block;
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.burger span {
+  width: 26px;
+  height: 2.5px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* ==================== ЭКРАН 1: HERO ==================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("../pictures/background1.jpg");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px 80px;
+}
+
+.hero-logo {
+  width: min(82%, 920px);
+  height: auto;
+  transform-origin: center center;
+  animation: springPop 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes springPop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  84% {
+    transform: scale(1.05);
+  }
+  94% {
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==================== ОКНО ПОРТФОЛИО (ЭКРАНЫ 2–4 + ПОДВАЛ) ==================== */
+.page-window-wrapper {
+  position: relative;
+  background-color: var(--bg-outer);
+  padding-top: 28px;
+}
+
+/* Синяя разделительная полоска в стиле панели задач Windows XP */
+.page-window-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: linear-gradient(
+    to bottom,
+    #3188ff 0%,
+    #1961e8 22%,
+    #225ad9 75%,
+    #1642b3 100%
+  );
+  border-top: 1px solid #69a9ff;
+  border-bottom: 1px solid #0b2a82;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+/* Верхняя полоска с вкладками «Портфолио» и «Настройки» */
+.window-tabs {
+  width: calc(100% - 24px);
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+}
+
+.window-tab {
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1.2;
+  user-select: none;
+}
+
+.window-tab.active {
+  position: relative;
+  z-index: 3;
+  background-color: var(--win-bg);
+  border-top: 3px solid var(--win-border);
+  border-left: 3px solid var(--win-border);
+  border-right: 3px solid var(--win-border);
+  border-bottom: none;
+  box-shadow: inset 1px 1px 0 #dfdfdf;
+  padding: 8px 18px 10px;
+  font-size: 1.35rem;
+  margin-bottom: -3px;
+}
+
+.window-tab.inactive {
+  position: relative;
+  z-index: 1;
+  background-color: var(--win-border);
+  border-top: 2px solid var(--win-border);
+  border-right: 2px solid var(--win-border);
+  padding: 6px 14px 7px;
+  font-size: 1.05rem;
+  margin-left: 2px;
+  cursor: default;
+}
+
+/* Основное сплошное поле окна с тонкими рамками по краям */
+.window-body {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - 24px);
+  margin: 0 auto;
+  background-color: var(--win-bg);
+  border: 3px solid var(--win-border);
+}
+
+/* ==================== ОБЩИЕ СТИЛИ СЕКЦИЙ ==================== */
+.section {
+  padding: 36px 0 56px;
+  background: transparent;
+  scroll-margin-top: 64px;
+}
+
+/* Оставляем место сверху, чтобы при переходе на «Обо мне» были видны вкладки окна */
+#about {
+  scroll-margin-top: 124px;
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #666666;
+}
+
+/* ==================== ОКНА WINDOWS XP (LUNA) ==================== */
+.xp-window {
+  border: 3px solid #0054e3;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+  background-color: var(--bg-card);
+  box-shadow:
+    inset 0 0 0 1px #5394ff,
+    0 12px 26px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.xp-window-white {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+.xp-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 7px 5px 9px;
+  background: linear-gradient(
+    to bottom,
+    #0997ff 0%,
+    #0053ee 14%,
+    #0050ee 42%,
+    #0066ff 86%,
+    #003dd7 100%
+  );
+  border-bottom: 1px solid #003399;
+  user-select: none;
+}
+
+.xp-title-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.xp-app-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.xp-title {
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-shadow: 1px 1px 1px #001c57;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xp-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.xp-btn {
+  position: relative;
+  width: 21px;
+  height: 21px;
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #3b8aff 0%, #1055d8 100%);
+  box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.xp-btn-min::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  width: 7px;
+  height: 2.5px;
+  background-color: #ffffff;
+}
+
+.xp-btn-max::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1.5px solid #ffffff;
+  border-top-width: 3px;
+}
+
+.xp-btn-close {
+  background: linear-gradient(to bottom, #f27963 0%, #d42b12 100%);
+}
+
+.xp-btn-close::before,
+.xp-btn-close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 2px;
+  background-color: #ffffff;
+}
+
+.xp-btn-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.xp-btn-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* ==================== КВАДРАТНАЯ ПИКСЕЛЬНАЯ ОБВОДКА ==================== */
+.pixel-frame {
+  border-radius: 0;
+  border: 3px solid #0054e3;
+  outline: 2px solid #041126;
+  box-shadow:
+    inset 0 0 0 2px #7cc4ff,
+    0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ==================== ЭКРАН 2: ОБО МНЕ ==================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.about-photo-window {
+  width: 100%;
+}
+
+.about-photo-box {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--bg-card);
+}
+
+.about-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-right {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.about-text-box {
+  padding: 22px 26px;
+}
+
+.about-text-box h3 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  color: #0053ee;
+}
+
+.about-text-box p + p {
+  margin-top: 12px;
+}
+
+.about-text-box p {
+  color: #111111;
+  font-size: 1.02rem;
+}
+
+.skills-window-body {
+  padding: 18px 20px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.skill-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 0;
+  background-color: #ece9d8;
+  border: 2px solid #0054e3;
+  box-shadow:
+    inset 2px 2px 0 #ffffff,
+    inset -2px -2px 0 #9e9a89;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-card:hover {
+  transform: scale(1.03);
+  background-color: #f7f5eb;
+  box-shadow:
+    inset 2px 2px 0 #ffffff,
+    inset -2px -2px 0 #0054e3,
+    0 6px 14px rgba(0, 84, 227, 0.22);
+}
+
+.skill-icon-box {
+  width: 44px;
+  height: 44px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 2px solid #7f9db9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+
+.skill-icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.skill-name {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #111111;
+}
+
+/* ==================== ЭКРАН 3: ПРИМЕРЫ РАБОТ ==================== */
+.slider-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.slider-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 460px;
+  overflow: hidden;
+  padding: 12px 0;
+}
+
+.slider-center {
+  position: relative;
+  z-index: 3;
+  width: fit-content;
+  max-width: min(680px, calc(100% - 148px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-card);
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.slider-frame:hover {
+  border-color: var(--accent);
+}
+
+.slider-img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  transition: opacity 0.25s ease;
+}
+
+.slider-img.fading,
+.slider-side-img.fading {
+  opacity: 0;
+}
+
+.slider-side {
+  position: absolute;
+  top: 50%;
+  width: min(480px, 44%);
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+  border: 3px solid #0054e3;
+  overflow: hidden;
+  z-index: 1;
+  cursor: pointer;
+  opacity: 0.65;
+  transform: translateY(-50%);
+  transition: opacity 0.25s ease;
+}
+
+.slider-side:hover {
+  opacity: 0.85;
+}
+
+.slider-side-prev {
+  left: 0;
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.45) 55%, transparent 95%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.45) 55%, transparent 95%);
+}
+
+.slider-side-next {
+  right: 0;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.45) 55%, transparent 95%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.45) 55%, transparent 95%);
+}
+
+.slider-side-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(5px);
+  transform: scale(1.06);
+  transition: opacity 0.25s ease;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.slider-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.slider-btn-prev {
+  left: -66px;
+}
+
+.slider-btn-next {
+  right: -66px;
+}
+
+.slider-btn:hover {
+  transform: translateY(-50%) scale(1.1);
+}
+
+.slider-btn:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.slider-dots {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+
+.slider-dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #555555;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.slider-dot.active {
+  background-color: #0054e3;
+  border-color: #ffffff;
+  transform: scale(1.25);
+}
+
+.slider-info-window {
+  position: relative;
+  z-index: 2;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.slider-info {
+  padding: 22px 26px;
+  text-align: center;
+  transition: opacity 0.25s ease;
+}
+
+.slider-info.fading {
+  opacity: 0;
+}
+
+.slider-project-title {
+  font-size: 1.35rem;
+  color: #0053ee;
+  margin-bottom: 10px;
+}
+
+.slider-project-desc {
+  color: #111111;
+  font-size: 1.02rem;
+}
+
+.portfolio-gallery {
+  max-width: 880px;
+  margin: 26px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.gallery-item {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-card);
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+/* ==================== ЭКРАН 4: КОНТАКТЫ ==================== */
+.contacts {
+  min-height: calc(100vh - 64px);
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.contact-form,
+.contact-info {
+  padding: 26px 28px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111111;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 0;
+  border: 2px solid #7f9db9;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.12);
+  background-color: #ffffff;
+  color: #111111;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #6b7280;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #0054e3;
+}
+
+.btn-submit {
+  display: inline-block;
+  padding: 11px 26px;
+  border-radius: 3px;
+  border: 1px solid #003c74;
+  background: linear-gradient(to bottom, #ffffff 0%, #ece9d8 85%, #d6d2c2 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, 0.2);
+  color: #111111;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-submit:hover {
+  border-color: #0054e3;
+  box-shadow: inset 0 0 0 1px #69a1ff, 0 2px 6px rgba(0, 84, 227, 0.25);
+  transform: translateY(-1px);
+}
+
+.form-status {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 1.4em;
+}
+
+.form-status.error {
+  color: #dc2626;
+}
+
+.form-status.success {
+  color: #15803d;
+}
+
+.contact-info h3 {
+  font-size: 1.35rem;
+  color: #0053ee;
+  margin-bottom: 10px;
+}
+
+.contact-desc {
+  color: #111111;
+  margin-bottom: 22px;
+}
+
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.contact-icon {
+  width: 26px;
+  height: 26px;
+  color: #0053ee;
+  flex-shrink: 0;
+}
+
+.contact-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.contact-link {
+  color: #111111;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.contact-link:hover {
+  color: #0053ee;
+}
+
+/* ==================== ПОДВАЛ В ЦВЕТ РАМОК ==================== */
+.footer {
+  width: calc(100% - 24px);
+  margin: 0 auto;
+  min-height: auto;
+  background-color: var(--win-border);
+  font-family: "FooterFont", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  padding: 12px 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  font-family: "FooterFont", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: normal;
+  line-height: 1.2;
+  text-shadow: 1px 1px 0 #555555;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Квадратики под иконки соцсетей в стиле классических 3D-кнопок Windows */
+.social-box {
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+  background-color: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  box-shadow:
+    inset 1px 1px 0 #dfdfdf,
+    inset -1px -1px 0 #808080;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.social-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.social-box:hover {
+  background-color: #d4d0c8;
+  transform: translateY(-2px);
+}
+
+.social-box:active {
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  box-shadow: inset 1px 1px 0 #404040;
+  transform: translateY(0);
+}
+
+/* ==================== LIGHTBOX ==================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: rgba(3, 9, 20, 0.92);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-figure {
+  max-width: min(1000px, 92vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 80vh;
+  border: 3px solid #0054e3;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-caption {
+  color: var(--text-muted);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 26px;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 2.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-close:hover {
+  color: var(--accent);
+  transform: scale(1.1);
+}
+
+/* ==================== ПИКСЕЛЬНЫЙ 3D-СКРОЛЛБАР WINDOWS (JS) ==================== */
+.win-scrollbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  background-color: #c0c0c0;
+  user-select: none;
+  touch-action: none;
+}
+
+.win-sb-btn {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 0;
+  background-color: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  box-shadow:
+    inset 1px 1px 0 #dfdfdf,
+    inset -1px -1px 0 #808080;
+  cursor: pointer;
+}
+
+.win-sb-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  image-rendering: pixelated;
+}
+
+.win-sb-up::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpolygon points='3.5,1 7,5 0,5' fill='%23000000'/%3E%3C/svg%3E");
+}
+
+.win-sb-down::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpolygon points='0,2 7,2 3.5,6' fill='%23000000'/%3E%3C/svg%3E");
+}
+
+.win-sb-btn:active,
+.win-sb-btn.pressed {
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  box-shadow: inset 1px 1px 0 #404040;
+}
+
+.win-sb-btn:active::after,
+.win-sb-btn.pressed::after {
+  transform: translate(calc(-50% + 1px), calc(-50% + 1px));
+}
+
+.win-sb-track {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  background-color: #dfdfdf;
+  background-image:
+    linear-gradient(45deg, #c0c0c0 25%, transparent 25%),
+    linear-gradient(-45deg, #c0c0c0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #c0c0c0 75%),
+    linear-gradient(-45deg, transparent 75%, #c0c0c0 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+  overflow: hidden;
+}
+
+.win-sb-page-flash {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.38);
+  pointer-events: none;
+  display: none;
+}
+
+.win-sb-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: 24px;
+  background-color: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  box-shadow:
+    inset 1px 1px 0 #dfdfdf,
+    inset -1px -1px 0 #808080;
+  cursor: default;
+}
+
+.win-sb-thumb.dragging {
+  background-color: #b8b8b8;
+}
+
+/* ==================== АДАПТИВНОСТЬ ==================== */
+@media (max-width: 960px) {
+  .about-grid {
+    grid-template-columns: 260px 1fr;
+    gap: 28px;
+  }
+
+  .contacts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    padding-right: 0;
+  }
+
+  .header {
+    right: 0;
+  }
+
+  .win-scrollbar {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .header-inner {
+    justify-content: flex-start;
+  }
+
+  .nav {
+    position: fixed;
+    top: 58px;
+    left: 20px;
+    right: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 20px 24px;
+    border-radius: 12px;
+    background-color: rgba(11, 29, 58, 0.96);
+    border: 1px solid var(--border-subtle);
+    transform: translateY(-16px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .nav.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-link {
+    font-size: 1.15rem;
+  }
+
+  .hero-logo {
+    width: 92%;
+  }
+
+  .window-tab.active {
+    font-size: 1.1rem;
+    padding: 6px 14px 8px;
+  }
+
+  .window-tab.inactive {
+    font-size: 0.92rem;
+    padding: 5px 10px 6px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo-window {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .about-text-box,
+  .contact-form,
+  .contact-info {
+    padding: 20px;
+  }
+
+  .slider-stage {
+    min-height: 260px;
+  }
+
+  .slider-side {
+    display: none;
+  }
+
+  .slider-center {
+    max-width: calc(100% - 96px);
+  }
+
+  .slider-img {
+    max-height: 300px;
+  }
+
+  .slider-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .slider-btn-prev {
+    left: -46px;
+  }
+
+  .slider-btn-next {
+    right: -46px;
+  }
+
+  .slider-info {
+    padding: 18px 20px;
+  }
+
+  .portfolio-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wispario</title>
+  <link rel="icon" href="pictures/favicon.png?v=2">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Фиксированная навигация -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="#home" class="nav-link">Главная</a>
+        <a href="#about" class="nav-link">Обо мне</a>
+        <a href="#portfolio" class="nav-link">Примеры работ</a>
+        <a href="#contacts" class="nav-link">Контакты</a>
+      </nav>
+      <button class="music-btn" id="musicBtn" type="button" aria-label="Включить музыку" aria-pressed="false" title="Включить / выключить музыку">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="6,4 20,12 6,20"></polygon>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+          <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+        </svg>
+      </button>
+      <audio id="bgMusic" src="music/track.mp3" loop preload="metadata"></audio>
+    </div>
+  </header>
+
+  <main>
+    <!-- Экран 1: Главная -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <img
+          src="pictures/wispario.png"
+          alt="Логотип Wispario"
+          class="hero-logo"
+        >
+      </div>
+    </section>
+
+    <!-- Обёртка окна со второго экрана до подвала -->
+    <div class="page-window-wrapper">
+      <!-- Полоска с вкладками -->
+      <div class="window-tabs">
+        <div class="window-tab active">Портфолио</div>
+        <div class="window-tab inactive">Настройки</div>
+      </div>
+
+      <!-- Сплошное серое окно с тонкими рамками по краям -->
+      <div class="window-body">
+
+        <!-- Экран 2: Обо мне -->
+        <section class="section about" id="about">
+          <div class="container">
+            <h2 class="section-title">Обо мне</h2>
+            <div class="about-grid">
+
+              <!-- Окно XP с аватаром -->
+              <div class="xp-window about-photo-window">
+                <div class="xp-titlebar">
+                  <div class="xp-title-group">
+                    <svg class="xp-app-icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <rect x="1" y="2" width="14" height="12" rx="1.5" fill="#ffffff" stroke="#001c57" stroke-width="1"/>
+                      <rect x="1" y="2" width="14" height="3.5" fill="#0053ee"/>
+                      <rect x="3" y="7" width="10" height="5" fill="#38bdf8"/>
+                    </svg>
+                    <span class="xp-title">avatar.jpg</span>
+                  </div>
+                  <div class="xp-controls" aria-hidden="true">
+                    <span class="xp-btn xp-btn-min"></span>
+                    <span class="xp-btn xp-btn-max"></span>
+                    <span class="xp-btn xp-btn-close"></span>
+                  </div>
+                </div>
+                <div class="about-photo-box">
+                  <img
+                    src="pictures/avatar.jpg"
+                    alt="Мое фото"
+                    class="about-photo"
+                  >
+                </div>
+              </div>
+
+              <div class="about-right">
+                <!-- Окно XP «Обо мне — Блокнот» -->
+                <div class="xp-window xp-window-white">
+                  <div class="xp-titlebar">
+                    <div class="xp-title-group">
+                      <svg class="xp-app-icon" viewBox="0 0 16 16" aria-hidden="true">
+                        <rect x="1" y="2" width="14" height="12" rx="1.5" fill="#ffffff" stroke="#001c57" stroke-width="1"/>
+                        <rect x="1" y="2" width="14" height="3.5" fill="#0053ee"/>
+                        <line x1="3" y1="8" x2="13" y2="8" stroke="#003399" stroke-width="1.2"/>
+                        <line x1="3" y1="11" x2="10" y2="11" stroke="#003399" stroke-width="1.2"/>
+                      </svg>
+                      <span class="xp-title">Обо мне — Блокнот</span>
+                    </div>
+                    <div class="xp-controls" aria-hidden="true">
+                      <span class="xp-btn xp-btn-min"></span>
+                      <span class="xp-btn xp-btn-max"></span>
+                      <span class="xp-btn xp-btn-close"></span>
+                    </div>
+                  </div>
+
+                  <div class="about-text-box">
+                    <h3>Привет, я Wispario</h3>
+                    <p>
+                      Я увлекаюсь программированием на Python, C++ и CSS. Создаю сайты с уникальным дизайном, а также работаю с моушн-дизайном. 
+                      Мне нравится пробовать себя в чём-то новом и изучать различные способы взаимодействия с компьютером,
+                      видоизменяя их через своё видение стиля.
+                    </p>
+                    <p>
+                      В работе уделяю особое внимание деталям и уникальный результат. 
+                      По мере изучения стараюсь доводить идеи до конечного продукта, готового к использованию. 
+                      Ниже можно увидить примеры моих завершённых и начатых проектов.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Окно XP «Мои навыки — Блокнот» -->
+                <div class="xp-window xp-window-white">
+                  <div class="xp-titlebar">
+                    <div class="xp-title-group">
+                      <svg class="xp-app-icon" viewBox="0 0 16 16" aria-hidden="true">
+                        <rect x="1" y="2" width="14" height="12" rx="1.5" fill="#ffffff" stroke="#001c57" stroke-width="1"/>
+                        <rect x="1" y="2" width="14" height="3.5" fill="#0053ee"/>
+                        <line x1="3" y1="8" x2="13" y2="8" stroke="#003399" stroke-width="1.2"/>
+                        <line x1="3" y1="11" x2="10" y2="11" stroke="#003399" stroke-width="1.2"/>
+                      </svg>
+                      <span class="xp-title">Мои навыки</span>
+                    </div>
+                    <div class="xp-controls" aria-hidden="true">
+                      <span class="xp-btn xp-btn-min"></span>
+                      <span class="xp-btn xp-btn-max"></span>
+                      <span class="xp-btn xp-btn-close"></span>
+                    </div>
+                  </div>
+
+                  <div class="skills-window-body">
+                    <div class="skills-grid">
+                      <div class="skill-card">
+                        <div class="skill-icon-box">
+                          <img src="pictures/skill1.png" alt="C++">
+                        </div>
+                        <span class="skill-name">C++ (Intern)</span>
+                      </div>
+
+                      <div class="skill-card">
+                        <div class="skill-icon-box">
+                          <img src="pictures/skill2.png" alt="DaVinci Resolve">
+                        </div>
+                        <span class="skill-name">DaVinci Resolve</span>
+                      </div>
+
+                      <div class="skill-card">
+                        <div class="skill-icon-box">
+                          <img src="pictures/skill3.png" alt="Python">
+                        </div>
+                        <span class="skill-name">Python (Intern)</span>
+                      </div>
+
+                      <div class="skill-card">
+                        <div class="skill-icon-box">
+                          <img src="pictures/skill4.png" alt="Навык 4">
+                        </div>
+                        <span class="skill-name">CapCut</span>
+                      </div>
+
+                      <div class="skill-card">
+                        <div class="skill-icon-box">
+                          <img src="pictures/skill5.png" alt="Навык 5">
+                        </div>
+                        <span class="skill-name">Css (Intern)</span>
+                      </div>
+
+                      <div class="skill-card">
+                        <div class="skill-icon-box">
+                          <img src="pictures/skill6.png" alt="Навык 6">
+                        </div>
+                        <span class="skill-name">Photoshop</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- Экран 3: Примеры работ -->
+        <section class="section portfolio" id="portfolio">
+          <div class="container">
+            <h2 class="section-title">Примеры работ</h2>
+
+            <div class="slider-wrapper">
+              <div class="slider-stage">
+                <div class="slider-side slider-side-prev" id="sliderSidePrev" title="Предыдущий проект">
+                  <img src="pictures/gif1.gif" alt="" class="slider-side-img" id="sliderImgPrev">
+                </div>
+
+                <div class="slider-center">
+                  <button class="slider-btn slider-btn-prev" id="sliderPrev" type="button" aria-label="Предыдущий проект">
+                    <img src="pictures/leftbutton.png" alt="Назад">
+                  </button>
+
+                  <div class="slider-frame pixel-frame" id="sliderFrame" title="Нажмите, чтобы увеличить">
+                    <img src="pictures/gallery1.jpg" alt="Проект 1" class="slider-img" id="sliderImg">
+                  </div>
+
+                  <button class="slider-btn slider-btn-next" id="sliderNext" type="button" aria-label="Следующий проект">
+                    <img src="pictures/rightbutton.png" alt="Вперёд">
+                  </button>
+                </div>
+
+                <div class="slider-side slider-side-next" id="sliderSideNext" title="Следующий проект">
+                  <img src="pictures/gallery2.jpg" alt="" class="slider-side-img" id="sliderImgNext">
+                </div>
+              </div>
+
+              <div class="slider-dots" id="sliderDots" aria-label="Выбор проекта"></div>
+
+              <!-- Описание в окне Windows XP -->
+              <div class="xp-window xp-window-white slider-info-window">
+                <div class="xp-titlebar">
+                  <div class="xp-title-group">
+                    <svg class="xp-app-icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <rect x="1" y="2" width="14" height="12" rx="1.5" fill="#ffffff" stroke="#001c57" stroke-width="1"/>
+                      <rect x="1" y="2" width="14" height="3.5" fill="#0053ee"/>
+                      <line x1="3" y1="8" x2="13" y2="8" stroke="#003399" stroke-width="1.2"/>
+                      <line x1="3" y1="11" x2="10" y2="11" stroke="#003399" stroke-width="1.2"/>
+                    </svg>
+                    <span class="xp-title">Описание проекта</span>
+                  </div>
+                  <div class="xp-controls" aria-hidden="true">
+                    <span class="xp-btn xp-btn-min"></span>
+                    <span class="xp-btn xp-btn-max"></span>
+                    <span class="xp-btn xp-btn-close"></span>
+                  </div>
+                </div>
+
+                <div class="slider-info" id="sliderInfo">
+                  <h3 class="slider-project-title" id="sliderTitle"></h3>
+                  <p class="slider-project-desc" id="sliderDesc"></p>
+                </div>
+              </div>
+
+              <!-- Сетка 4×2 (gallery1–8) -->
+              <div class="portfolio-gallery">
+                <button class="gallery-item pixel-frame" type="button" data-full="pictures/gallery1.jpg" data-caption="Генератор Qr-кодов">
+                  <img src="pictures/gallery1.jpg" alt="Работа 1" loading="lazy">
+                </button>
+                <button class="gallery-item pixel-frame" type="button" data-full="pictures/gallery2.jpg" data-caption="Сайт-читалка">
+                  <img src="pictures/gallery2.jpg" alt="Работа 2" loading="lazy">
+                </button>
+                <button class="gallery-item pixel-frame" type="button" data-full="pictures/gallery3.jpg" data-caption="Скриншот проекта в Davinci Resolve">
+                  <img src="pictures/gallery3.jpg" alt="Работа 3" loading="lazy">
+                </button>
+                <button class="gallery-item pixel-frame" type="button" data-full="pictures/gallery4.jpg" data-caption="Канал автора, где я выступаю в роли монтажёра и рекламного менеджера">
+                  <img src="pictures/gallery4.jpg" alt="Работа 4" loading="lazy">
+                </button>
+                <button class="gallery-item pixel-frame" type="button" data-full="pictures/gallery5.jpg" data-caption="Наброски персоней из игры в стиле визуальной новеллы, в которой я принимаю участие как программист, помощник сценариста, актёр озвучки и визуальный консультант">
+                  <img src="pictures/gallery5.jpg" alt="Работа 5" loading="lazy">
+                </button>
+                <button class="gallery-item pixel-frame" type="button" data-full="pictures/gallery6.jpg" data-caption="Моя работа в стиле pixel-art">
+                  <img src="pictures/gallery6.jpg" alt="Работа 6" loading="lazy">
+                </button>
+                <button class="gallery-item pixel-frame" type="button" data-full="pictures/gallery7.jpg" data-caption="Coming soon">
+                  <img src="pictures/gallery7.jpg" alt="Работа 7" loading="lazy">
+                </button>
+                <button class="gallery-item pixel-frame" type="button" data-full="pictures/gallery8.jpg" data-caption="Coming soon">
+                  <img src="pictures/gallery8.jpg" alt="Работа 8" loading="lazy">
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Экран 4: Контакты -->
+        <section class="section contacts" id="contacts">
+          <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contacts-grid">
+
+              <!-- Форма обратной связи в окне Windows XP -->
+              <div class="xp-window xp-window-white">
+                <div class="xp-titlebar">
+                  <div class="xp-title-group">
+                    <svg class="xp-app-icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <rect x="1" y="2" width="14" height="12" rx="1.5" fill="#ffffff" stroke="#001c57" stroke-width="1"/>
+                      <rect x="1" y="2" width="14" height="3.5" fill="#0053ee"/>
+                      <path d="M2 6 L8 10 L14 6" fill="none" stroke="#003399" stroke-width="1.2"/>
+                    </svg>
+                    <span class="xp-title">Обратная связь</span>
+                  </div>
+                  <div class="xp-controls" aria-hidden="true">
+                    <span class="xp-btn xp-btn-min"></span>
+                    <span class="xp-btn xp-btn-max"></span>
+                    <span class="xp-btn xp-btn-close"></span>
+                  </div>
+                </div>
+
+                <form class="contact-form" id="contactForm" novalidate>
+                  <div class="form-group">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" name="name" placeholder="Ваше имя" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="primer@mail.ru" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Выскажите обратную связь или предложение..." required></textarea>
+                  </div>
+                  <button type="submit" class="btn-submit">Отправить</button>
+                  <p class="form-status" id="formStatus" aria-live="polite"></p>
+                </form>
+              </div>
+
+              <!-- Прямые контакты в окне Windows XP -->
+              <div class="xp-window xp-window-white">
+                <div class="xp-titlebar">
+                  <div class="xp-title-group">
+                    <svg class="xp-app-icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <rect x="1" y="2" width="14" height="12" rx="1.5" fill="#ffffff" stroke="#001c57" stroke-width="1"/>
+                      <rect x="1" y="2" width="14" height="3.5" fill="#0053ee"/>
+                      <circle cx="8" cy="9.5" r="2.5" fill="#0053ee"/>
+                    </svg>
+                    <span class="xp-title">Связаться напрямую</span>
+                  </div>
+                  <div class="xp-controls" aria-hidden="true">
+                    <span class="xp-btn xp-btn-min"></span>
+                    <span class="xp-btn xp-btn-max"></span>
+                    <span class="xp-btn xp-btn-close"></span>
+                  </div>
+                </div>
+
+                <div class="contact-info">
+                  <h3>Связаться напрямую</h3>
+                  <p class="contact-desc">
+                    Отвечаю на сообщения в течение дня. Можно написать на почту или позвонить.
+                  </p>
+                  <ul class="contact-list">
+                    <li>
+                      <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+                      </svg>
+                      <div>
+                        <span class="contact-label">Телефон</span>
+                        <a href="tel:+78005553535" class="contact-link">+7 (800) 555-35-35</a>
+                      </div>
+                    </li>
+                    <li>
+                      <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m22 7-10 6L2 7"/>
+                      </svg>
+                      <div>
+                        <span class="contact-label">Почта</span>
+                        <a href="mailto:wispario1@gmail.com" class="contact-link">wispario1@gmail.com</a>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Подвал в цвет рамок окна (#8c8c8c) -->
+      <footer class="footer" id="footer">
+        <div class="container footer-inner">
+          <p class="footer-copy">© 2026 Wispario</p>
+          <div class="social-links">
+            <a href="https://vk.ru/klimpton" class="social-box" target="_blank" rel="noopener" aria-label="Соцсеть 1">
+              <img src="pictures/social1.png" alt="Соцсеть 1">
+            </a>
+            <a href="https://t.me/klimpton" class="social-box" target="_blank" rel="noopener" aria-label="Соцсеть 2">
+              <img src="pictures/social2.png" alt="Соцсеть 2">
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Модальное окно (Lightbox) -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+    <figure class="lightbox-figure">
+      <img src="" alt="" class="lightbox-img" id="lightboxImg">
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Кастомный пиксельный 3D-скроллбар Windows -->
+  <div class="win-scrollbar" id="winScrollbar" aria-hidden="true">
+    <button class="win-sb-btn win-sb-up" id="winSbUp" type="button" tabindex="-1"></button>
+    <div class="win-sb-track" id="winSbTrack">
+      <div class="win-sb-page-flash" id="winSbPageFlash"></div>
+      <div class="win-sb-thumb" id="winSbThumb"></div>
+    </div>
+    <button class="win-sb-btn win-sb-down" id="winSbDown" type="button" tabindex="-1"></button>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
