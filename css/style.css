@@ -185,7 +185,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-image: url("../pictures/background1.jpg");
+  background-image: url("../pictures/background1.webp");
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
